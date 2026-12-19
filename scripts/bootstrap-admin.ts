@@ -1,5 +1,9 @@
 import postgres from "postgres";
 
+import { loadDatabaseEnv } from "./database/load-env";
+
+loadDatabaseEnv();
+
 async function main() {
   const userId = process.env.ADMIN_USER_ID;
   const schema = process.env.APP_DATABASE_SCHEMA ?? "app_private";

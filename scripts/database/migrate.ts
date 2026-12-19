@@ -2,6 +2,10 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 
+import { loadDatabaseEnv } from "./load-env";
+
+loadDatabaseEnv();
+
 class DirectMigratorDdlSucceeded extends Error {}
 
 async function assertDirectMigratorDdlIsDenied(
@@ -29,7 +33,11 @@ async function assertDirectMigratorDdlIsDenied(
 
 async function main() {
   const url = process.env.MIGRATION_DATABASE_URL;
-  if (!url) throw new Error("MIGRATION_DATABASE_URL is required");
+  if (!url) {
+    throw new Error(
+      "MIGRATION_DATABASE_URL is missing. Set it in .env.local to the app_migrator connection URL.",
+    );
+  }
 
   const sql = postgres(url, { max: 1, prepare: false });
   try {

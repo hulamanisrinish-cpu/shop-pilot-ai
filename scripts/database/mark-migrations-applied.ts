@@ -12,6 +12,9 @@ import {
   checkoutBindingContractFailures,
   inspectCheckoutBinding,
 } from "./checkout-binding-contract";
+import { loadDatabaseEnv } from "./load-env";
+
+loadDatabaseEnv();
 
 async function main() {
   if (process.env.CONFIRM_DATABASE_CUTOVER !== "MARK_MIGRATIONS_APPLIED") {
@@ -20,7 +23,11 @@ async function main() {
     );
   }
   const url = process.env.MIGRATION_DATABASE_URL;
-  if (!url) throw new Error("MIGRATION_DATABASE_URL is required");
+  if (!url) {
+    throw new Error(
+      "MIGRATION_DATABASE_URL is missing. Set it in .env.local to the app_migrator connection URL.",
+    );
+  }
 
   const journal = JSON.parse(
     await readFile(join("drizzle", "migrations", "meta", "_journal.json"), "utf8"),

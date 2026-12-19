@@ -9,6 +9,9 @@ import {
   checkoutBindingContractFailures,
   inspectCheckoutBinding,
 } from "./checkout-binding-contract";
+import { loadDatabaseEnv } from "./load-env";
+
+loadDatabaseEnv();
 
 const EXPECTED_PRIVILEGES: Record<string, string[]> = {
   user: ["DELETE", "INSERT", "SELECT", "UPDATE"],
@@ -35,7 +38,23 @@ const failures: string[] = [];
 
 async function main() {
   const url = process.env.VERIFY_DATABASE_URL;
-  if (!url) throw new Error("VERIFY_DATABASE_URL must use the app_runtime credential");
+  if (!url) {
+    throw new Error(
+      "VERIFY_DATABASE_URL is missing. Set it in .env.local to the app_runtime connection URL.",
+    );
+  }
+  const roleUsername = connectionUsername(url);
+  if (!roleUsername) {
+    throw new Error("VERIFY_DATABASE_URL is not a valid connection URL");
+  }
+  if (
+    roleUsername !== "app_runtime" &&
+    !roleUsername.startsWith("app_runtime.")
+  ) {
+    throw new Error(
+      "VERIFY_DATABASE_URL must use the app_runtime role username (app_runtime or app_runtime.<project-ref>)",
+    );
+  }
   const sql = postgres(url, { max: 1, prepare: false });
   try {
     const expectedSchema = await loadSchemaContract();
@@ -789,6 +808,14 @@ async function expectDenied(operation: () => Promise<unknown>, label: string) {
   } catch (error) {
     if (postgresErrorCode(error) !== "42501") throw error;
     console.log(`PASS ${label}`);
+  }
+}
+
+function connectionUsername(url: string): string {
+  try {
+    return decodeURIComponent(new URL(url).username);
+  } catch {
+    return "";
   }
 }
 

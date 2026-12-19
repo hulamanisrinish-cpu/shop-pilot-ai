@@ -3,6 +3,9 @@ import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 
 import { assertSameLoopbackDatabaseTargets } from "./database-target";
+import { loadDatabaseEnv } from "./load-env";
+
+loadDatabaseEnv();
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -193,9 +196,17 @@ async function verifyCrossPrincipalOwnership(sql: ReturnType<typeof postgres>) {
 
 async function main() {
   const url = process.env.RUNTIME_TEST_DATABASE_URL;
-  if (!url) throw new Error("RUNTIME_TEST_DATABASE_URL is required");
+  if (!url) {
+    throw new Error(
+      "RUNTIME_TEST_DATABASE_URL is missing. Set it in .env.local.",
+    );
+  }
   const adminUrl = process.env.RUNTIME_TEST_ADMIN_DATABASE_URL;
-  if (!adminUrl) throw new Error("RUNTIME_TEST_ADMIN_DATABASE_URL is required");
+  if (!adminUrl) {
+    throw new Error(
+      "RUNTIME_TEST_ADMIN_DATABASE_URL is missing. Set it in .env.local.",
+    );
+  }
   assertSameLoopbackDatabaseTargets(url, adminUrl);
 
   process.env.DATABASE_URL = url;
