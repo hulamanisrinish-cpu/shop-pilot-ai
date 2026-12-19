@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">ShopPilot AI</title>
+  <desc id="desc">ShopPilot AI — a full-stack commerce platform with verifiable payments and fulfillment.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050816"/>
+      <stop offset="0.48" stop-color="#0A1026"/>
+      <stop offset="1" stop-color="#111738"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 60) rotate(140) scale(420 300)">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#3B82F6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 340) rotate(-35) scale(460 280)">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#8B5CF6" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lineFade" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#3B82F6" stop-opacity="0.55"/>
+      <stop offset="0.75" stop-color="#8B5CF6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#93A4FF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60A5FA" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <rect width="1280" height="360" fill="url(#glowBlue)"/>
+  <rect width="1280" height="360" fill="url(#glowViolet)"/>
+  <rect x="0" y="359" width="1280" height="1" fill="url(#lineFade)"/>
+
+  <!-- Left: brand block -->
+  <g>
+    <rect x="72" y="64" width="228" height="34" rx="17" fill="#7C8CFF" fill-opacity="0.10" stroke="#8B9CFF" stroke-opacity="0.35"/>
+    <circle cx="92" cy="81" r="4" fill="#60A5FA"/>
+    <text x="106" y="86" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" letter-spacing="2.2" fill="#C7D2FE">COMMERCE PLATFORM</text>
+
+    <text x="70" y="176" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2.5" fill="#F8FAFC">ShopPilot<tspan dx="10" fill="#7DA8FF">AI</tspan></text>
+
+    <text x="74" y="222" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="400" fill="#B6C2E2">A full-stack storefront with verifiable payments and fulfillment.</text>
+
+    <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#8492B8">
+      <text x="74" y="292">NEXT.JS 16</text>
+      <circle cx="168" cy="287" r="2" fill="#586A96"/>
+      <text x="184" y="292">STRIPE</text>
+      <circle cx="246" cy="287" r="2" fill="#586A96"/>
+      <text x="262" y="292">BETTER AUTH</text>
+      <circle cx="368" cy="287" r="2" fill="#586A96"/>
+      <text x="384" y="292">POSTGRESQL</text>
+      <circle cx="476" cy="287" r="2" fill="#586A96"/>
+      <text x="492" y="292">DRIZZLE</text>
+    </g>
+  </g>
+
+  <!-- Right: abstract navigation / orbit mark -->
+  <g transform="translate(1036 176)" fill="none">
+    <circle r="132" stroke="url(#ringGrad)" stroke-width="1"/>
+    <circle r="98" stroke="#8B9CFF" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="4 8"/>
+    <circle r="62" stroke="url(#ringGrad)" stroke-width="1.2"/>
+    <path d="M -132 0 A 132 132 0 0 1 0 -132" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 62 0 A 62 62 0 0 1 0 62" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-132" cy="0" r="5" fill="#60A5FA"/>
+    <circle cx="0" cy="-132" r="4" fill="#93C5FD"/>
+    <circle cx="62" cy="0" r="4" fill="#A78BFA"/>
+    <circle cx="0" cy="62" r="3" fill="#C4B5FD"/>
+
+    <g transform="rotate(-20)">
+      <path d="M -30 0 L 26 -10 L 14 18 L 4 4 Z" fill="url(#markGrad)" fill-opacity="0.95"/>
+      <path d="M 4 4 L 26 -10" stroke="#E0E7FF" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <circle cx="98" cy="-88" r="3" fill="#F8FAFC" fill-opacity="0.8"/>
+    <circle cx="-86" cy="100" r="2.5" fill="#7DA8FF" fill-opacity="0.8"/>
+  </g>
+</svg>

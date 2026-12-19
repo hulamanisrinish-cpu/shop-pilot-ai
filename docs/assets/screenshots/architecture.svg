@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">ShopPilot AI system architecture</title>
+  <desc id="desc">Implemented architecture: browser and Vercel Cron call a Next.js 16 App Router behind proxy.ts. Server Components and Route Handlers use the identity boundary and data access layer. Order fulfillment and catalog sync engines coordinate Stripe, Resend, Supabase Storage, and Supabase PostgreSQL. Better Auth stores auth tables in PostgreSQL and sends auth mail through Resend.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050816"/>
+      <stop offset="0.55" stop-color="#0A1026"/>
+      <stop offset="1" stop-color="#111738"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 60) rotate(140) scale(430 300)">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 940) rotate(-35) scale(430 280)">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#93A4FF" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="lineFade" x1="0" y1="0" x2="1400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#3B82F6" stop-opacity="0.5"/>
+      <stop offset="0.75" stop-color="#8B5CF6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="boxFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1633"/>
+      <stop offset="1" stop-color="#0A1026"/>
+    </linearGradient>
+    <linearGradient id="boxFillAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121C42"/>
+      <stop offset="1" stop-color="#0C1330"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60A5FA" fill-opacity="0.85"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A78BFA" fill-opacity="0.9"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1000" fill="url(#bg)"/>
+  <rect width="1400" height="1000" fill="url(#grid)"/>
+  <rect width="1400" height="1000" fill="url(#glowA)"/>
+  <rect width="1400" height="1000" fill="url(#glowB)"/>
+  <rect x="0" y="999" width="1400" height="1" fill="url(#lineFade)"/>
+
+  <!-- Header -->
+  <rect x="60" y="30" width="205" height="26" rx="13" fill="#7C8CFF" fill-opacity="0.10" stroke="#8B9CFF" stroke-opacity="0.35"/>
+  <circle cx="76" cy="43" r="3.5" fill="#60A5FA"/>
+  <text x="88" y="47" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="#C7D2FE">IMPLEMENTED ARCHITECTURE</text>
+  <text x="60" y="92" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6" fill="#F8FAFC">ShopPilot AI — system architecture</text>
+  <text x="60" y="116" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9FB0D6">Request, identity, payment, fulfillment, and catalog flows from the repository source.</text>
+  <rect x="60" y="136" width="1280" height="1" fill="url(#lineFade)"/>
+
+  <!-- Top actors -->
+  <g>
+    <rect x="60" y="150" width="280" height="84" rx="14" fill="url(#boxFillAccent)" stroke="#8B9CFF" stroke-opacity="0.35"/>
+    <circle cx="84" cy="176" r="5" fill="#60A5FA"/>
+    <text x="98" y="181" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Browser</text>
+    <text x="84" y="203" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">Storefront · Bag · Checkout · Admin</text>
+    <text x="84" y="219" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8492B8">Server Components, forms, and API calls</text>
+  </g>
+  <g>
+    <rect x="1060" y="150" width="280" height="84" rx="14" fill="url(#boxFillAccent)" stroke="#8B9CFF" stroke-opacity="0.35"/>
+    <circle cx="1084" cy="176" r="5" fill="#A78BFA"/>
+    <text x="1098" y="181" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Vercel Cron</text>
+    <text x="1084" y="203" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">every 5 minutes · GET /api/cron/*</text>
+    <text x="1084" y="219" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8492B8">Authorization: Bearer CRON_SECRET</text>
+  </g>
+
+  <!-- Next.js app group -->
+  <rect x="60" y="255" width="900" height="500" rx="20" fill="#080D21" fill-opacity="0.72" stroke="#8B9CFF" stroke-opacity="0.32" stroke-dasharray="7 7"/>
+  <text x="84" y="281" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" letter-spacing="1.8" fill="#8FA3D1">NEXT.JS 16 APP ROUTER · src/</text>
+
+  <!-- Proxy -->
+  <rect x="84" y="292" width="852" height="58" rx="12" fill="url(#boxFill)" stroke="#3B5BAA" stroke-opacity="0.7"/>
+  <text x="102" y="316" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="700" fill="#F1F5FF">src/proxy.ts</text>
+  <text x="102" y="335" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">Canonical-origin redirects · cross-origin write rejection · /admin and /orders guards · unknown catalog 404 rewrite</text>
+
+  <!-- Row 2: pages and API -->
+  <rect x="84" y="378" width="270" height="86" rx="12" fill="url(#boxFill)" stroke="#2A3A72"/>
+  <text x="100" y="404" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Server Components &amp; Actions</text>
+  <text x="100" y="424" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">Storefront pages · auth forms</text>
+  <text x="100" y="440" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">checkout status · admin forms</text>
+
+  <rect x="378" y="378" width="360" height="86" rx="12" fill="url(#boxFill)" stroke="#2A3A72"/>
+  <text x="394" y="404" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Route Handlers</text>
+  <text x="394" y="424" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">auth · cart · wishlist · admin · Stripe · cron</text>
+  <text x="394" y="440" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">webhook receipt + after() sweep · Zod-validated inputs</text>
+
+  <!-- Row 3: identity and data access -->
+  <rect x="84" y="492" width="380" height="80" rx="12" fill="url(#boxFill)" stroke="#2A3A72"/>
+  <text x="100" y="517" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Identity boundary</text>
+  <text x="100" y="537" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">src/lib/identity · typed User and System Principals</text>
+  <text x="100" y="553" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">capability checks: catalog:manage · fulfillment:manage</text>
+
+  <rect x="488" y="492" width="448" height="80" rx="12" fill="url(#boxFill)" stroke="#2A3A72"/>
+  <text x="504" y="517" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Data access</text>
+  <text x="504" y="537" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">src/lib/data-access · Principal-bound repositories</text>
+  <text x="504" y="553" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">public catalog reads are separate from writes</text>
+
+  <!-- Row 4: engines -->
+  <rect x="84" y="606" width="410" height="118" rx="12" fill="url(#boxFillAccent)" stroke="#3B5BAA" stroke-opacity="0.75"/>
+  <circle cx="102" cy="628" r="4" fill="#60A5FA"/>
+  <text x="114" y="633" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Order fulfillment engine</text>
+  <text x="100" y="654" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">Signed webhook receipts · leased work · reconciliation</text>
+  <text x="100" y="670" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">email and cart-cleanup effects · retry up to 8 attempts</text>
+  <text x="100" y="692" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#7C8FC0">src/lib/order-fulfillment</text>
+  <text x="100" y="708" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8492B8">Operator replay with reason and audit trail</text>
+
+  <rect x="518" y="606" width="418" height="118" rx="12" fill="url(#boxFillAccent)" stroke="#5B4BB0" stroke-opacity="0.75"/>
+  <circle cx="536" cy="628" r="4" fill="#A78BFA"/>
+  <text x="548" y="633" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F1F5FF">Catalog sync engine</text>
+  <text x="534" y="654" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">Durable operations · Stripe products and prices</text>
+  <text x="534" y="670" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">Storage images · publication gate · replay audit</text>
+  <text x="534" y="692" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#7C8FC0">src/lib/catalog-sync</text>
+  <text x="534" y="708" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8492B8">Stale preparation uploads enter cancelling</text>
+
+  <!-- Better Auth and PostgreSQL -->
+  <rect x="1000" y="315" width="340" height="105" rx="14" fill="url(#boxFillAccent)" stroke="#3B5BAA" stroke-opacity="0.75"/>
+  <circle cx="1020" cy="341" r="4.5" fill="#60A5FA"/>
+  <text x="1034" y="346" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Better Auth 1.7</text>
+  <text x="1020" y="369" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">email/password · optional Google OAuth</text>
+  <text x="1020" y="386" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">email verification · password reset</text>
+  <text x="1020" y="405" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8492B8">auth mail via Resend · tables in app_private</text>
+
+  <rect x="1000" y="470" width="340" height="178" rx="14" fill="url(#boxFillAccent)" stroke="#5B4BB0" stroke-opacity="0.75"/>
+  <circle cx="1020" cy="497" r="4.5" fill="#A78BFA"/>
+  <text x="1034" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Supabase PostgreSQL</text>
+  <text x="1020" y="524" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9FB0D6">app_private schema · Drizzle ORM 0.45</text>
+  <text x="1020" y="545" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#B6C2E2">user · session · account · verification</text>
+  <text x="1020" y="561" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#B6C2E2">products · cart · wishlist · checkout_intents</text>
+  <text x="1020" y="577" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#B6C2E2">orders · fulfillment work + effects · catalog sync</text>
+  <text x="1020" y="598" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#7C8FC0">roles: app_owner · app_migrator · app_runtime</text>
+  <text x="1020" y="618" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8492B8">20 Drizzle migrations</text>
+
+  <!-- Bottom services -->
+  <rect x="60" y="820" width="270" height="112" rx="14" fill="url(#boxFillAccent)" stroke="#3B5BAA" stroke-opacity="0.75"/>
+  <circle cx="80" cy="846" r="4.5" fill="#60A5FA"/>
+  <text x="94" y="851" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Stripe</text>
+  <text x="80" y="874" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">Checkout Sessions · signed webhooks</text>
+  <text x="80" y="891" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">Products &amp; Prices for catalog sync</text>
+  <text x="80" y="912" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#7C8FC0">server-priced line items</text>
+
+  <rect x="375" y="820" width="260" height="112" rx="14" fill="url(#boxFillAccent)" stroke="#2A3A72"/>
+  <circle cx="395" cy="846" r="4.5" fill="#60A5FA"/>
+  <text x="409" y="851" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Resend Email API</text>
+  <text x="395" y="874" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">order confirmation · owner notice</text>
+  <text x="395" y="891" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">auth mail · Idempotency-Key</text>
+  <text x="395" y="912" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#7C8FC0">scoped to store host</text>
+
+  <rect x="680" y="820" width="280" height="112" rx="14" fill="url(#boxFillAccent)" stroke="#5B4BB0" stroke-opacity="0.75"/>
+  <circle cx="700" cy="846" r="4.5" fill="#A78BFA"/>
+  <text x="714" y="851" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Supabase Storage</text>
+  <text x="700" y="874" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">public product-images bucket</text>
+  <text x="700" y="891" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#B6C2E2">server-side uploads and cleanup</text>
+  <text x="700" y="912" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#7C8FC0">JPEG · PNG · WebP · 5 MiB limit</text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 200 234 L 200 292" marker-end="url(#arrowBlue)"/>
+    <path d="M 220 350 L 220 378" marker-end="url(#arrowBlue)"/>
+    <path d="M 520 350 L 520 378" marker-end="url(#arrowBlue)"/>
+    <path d="M 220 464 L 220 492" marker-end="url(#arrowBlue)"/>
+    <path d="M 560 464 L 560 492" marker-end="url(#arrowBlue)"/>
+    <path d="M 464 534 L 488 534" marker-end="url(#arrowBlue)"/>
+    <path d="M 476 464 L 476 606" marker-end="url(#arrowBlue)"/>
+    <path d="M 400 724 C 400 770, 495 778, 495 820" marker-end="url(#arrowBlue)"/>
+    <path d="M 220 724 C 220 770, 195 780, 195 820" marker-end="url(#arrowBlue)"/>
+    <path d="M 560 724 C 560 772, 300 766, 300 820" marker-end="url(#arrowBlue)"/>
+    <path d="M 820 724 C 820 770, 820 790, 820 820" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <!-- API to catalog sync (routed through the right gap) -->
+  <path d="M 738 440 L 952 440 L 952 598 L 880 598 L 880 606" fill="none" stroke="#A78BFA" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowViolet)"/>
+
+  <!-- API to Better Auth -->
+  <path d="M 738 414 C 840 414, 900 370, 1000 370" fill="none" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+  <text x="870" y="398" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8FA3D1" text-anchor="middle">/api/auth/*</text>
+
+  <!-- Better Auth to PostgreSQL -->
+  <path d="M 1170 420 L 1170 470" fill="none" stroke="#A78BFA" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrowViolet)"/>
+  <text x="1180" y="449" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#8FA3D1">auth tables</text>
+
+  <!-- Data access to PostgreSQL -->
+  <path d="M 936 534 L 1000 534" fill="none" stroke="#A78BFA" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrowViolet)"/>
+  <text x="968" y="527" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#8FA3D1" text-anchor="middle">Drizzle</text>
+
+  <!-- Fulfillment and catalog sync to PostgreSQL -->
+  <path d="M 494 640 L 505 640 L 505 588 L 1000 588" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+  <path d="M 936 680 L 970 680 L 970 620 L 1000 620" fill="none" stroke="#A78BFA" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowViolet)"/>
+
+  <!-- Cron to route handlers (routed below Better Auth) -->
+  <path d="M 1340 192 L 1370 192 L 1370 430 L 738 430" fill="none" stroke="#60A5FA" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+  <text x="840" y="423" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#8FA3D1">cron sweeps</text>
+
+  <!-- Arrow labels -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#8FA3D1">
+    <text x="210" y="268">HTTP</text>
+    <text x="490" y="806" text-anchor="middle">order emails</text>
+    <text x="205" y="788" text-anchor="middle">session + lines</text>
+    <text x="395" y="800" text-anchor="middle">products + prices</text>
+    <text x="832" y="785">image uploads</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="60" y="974" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7C8FC0">Implemented components only · Source: repository README and src/</text>
+  <text x="1340" y="974" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" fill="#7C8FC0" text-anchor="end">docs/assets/screenshots/architecture.svg</text>
+</svg>
